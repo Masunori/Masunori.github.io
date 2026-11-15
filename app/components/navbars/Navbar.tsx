@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import styles from './navbar.module.css';
 
-type NavbarOption = "home" | "projects" | "taiko" | "cosplay" | "blog" | "";
+type NavbarOption = "home" | "projects" | "taiko" | "cosplay" | "blog" | "arcade" | "";
 type MenuProps = {
     activeOption: NavbarOption;
 };
@@ -23,6 +23,9 @@ function DropdownMenu({ activeOption }: MenuProps) {
             <ul className={`${styles.dropdownMenu} ${isDropdownOpen ? styles.show : ''}`}>
                 <li className={activeOption === "home" ? styles.active : ""}>
                     <a href="/">Home</a>
+                </li>
+                <li className={activeOption === "arcade" ? styles.active : ""}>
+                    <a href="/arcade">Arcade</a>
                 </li>
                 <li className={activeOption === "blog" ? styles.active : ""}>
                     <a href="/blog">Blog</a>
