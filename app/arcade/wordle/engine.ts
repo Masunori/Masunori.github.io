@@ -32,12 +32,14 @@ function toFreqMap(word: string): Map<string, number> {
 }
 
 export class WordleEngine {
-    private words: string[];
+    private eligibleWords: string[];
+    private allWords: Set<string>;
     private targetWord: string = "";
 
     private static _alphabet = Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
 
     private snapshot: WordleState = {
+        targetWord: "",
         guessedWordHistory: [],
         resultsHistory: [],
         charToResult: new Map<string, Result>(),
@@ -48,8 +50,9 @@ export class WordleEngine {
 
     private _listeners = new Set<() => void>();
 
-    constructor(words: string[]) {
-        this.words = words;
+    constructor(eligibleWords: string[], allWords: string[]) {
+        this.eligibleWords = eligibleWords;
+        this.allWords = new Set(allWords);
     }
 
     public subscribe = (listener: () => void): (() => void) => {
@@ -72,6 +75,7 @@ export class WordleEngine {
         WordleEngine._alphabet.forEach(c => { newCharToResult.set(c, Result.UNUSED) })
 
         return {
+            targetWord: this.targetWord,
             guessedWordHistory: [],
             resultsHistory: [],
             charToResult: newCharToResult,
@@ -80,13 +84,13 @@ export class WordleEngine {
     }
 
     public reset = () => {
-        const idx = Math.floor(Math.random() * this.words.length);
-        this.targetWord = this.words[idx];
+        const idx = Math.floor(Math.random() * this.eligibleWords.length);
+        this.targetWord = this.eligibleWords[idx];
         this.snapshot = this.getInitialSnapshot();
         this.notify();
     }
 
-    private tryDecrement(freqMap: Map<string, number>, c: string): boolean {
+    private tryDecrement = (freqMap: Map<string, number>, c: string): boolean => {
         const f = freqMap.get(c);
 
         if (!f) {
@@ -102,14 +106,12 @@ export class WordleEngine {
         return true;
     }
 
-    public addWord(guessWord: string): void {
-        if (this.snapshot.status !== "PENDING") return;
-
-        if (!/^[a-zA-Z]{5}$/.test(guessWord)) {
-            throw new WordleError("The guessed word must consist of exactly 5 alphabetical characters");
-        }
-
+    public addWord = (guessWord: string): boolean => {
         guessWord = guessWord.toLowerCase();
+
+        if (this.snapshot.status !== "PENDING") return false;
+        if (!/^[a-zA-Z]{5}$/.test(guessWord)) return false;
+        if (!this.allWords.has(guessWord)) return false;
 
         const result: Result[] = new Array(5).fill(Result.GREY);
         const newCharToResult = new Map(this.snapshot.charToResult);
@@ -147,6 +149,8 @@ export class WordleEngine {
                 if (newCharToResult.get(guessChar) !== Result.GREEN) {
                     newCharToResult.set(guessChar, Result.YELLOW);
                 }
+            } else if (newCharToResult.get(guessChar) !== Result.GREEN) {
+                newCharToResult.set(guessChar, Result.GREY);
             }
         }
 
@@ -157,12 +161,17 @@ export class WordleEngine {
                 : "PENDING";
 
         this.snapshot = {
+            targetWord: this.targetWord,
             guessedWordHistory: [...this.snapshot.guessedWordHistory, guessWord],
             resultsHistory: [...this.snapshot.resultsHistory, result],
             charToResult: newCharToResult,
             status,
         };
+
+        console.table(this.snapshot);
+
         this.notify();
+        return true;
     }
 }
 

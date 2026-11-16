@@ -1,8 +1,9 @@
 "use client";
 
+import { useCallback, useEffect, useState } from "react";
 import { useWordle, WordleProvider } from "./WordleContext";
 import styles from './page.module.css';
-import { Result } from "./types";
+import { GameStatus, Result } from "./types";
 
 function WordRow({ word, result }: { word: string, result: readonly Result[] }) {
     return <div className={styles.wordRow}>
@@ -20,7 +21,18 @@ const KEYBOARD_LAYOUT = [
     ["enter", "z", "x", "c", "v", "b", "n", "m", "back"]
 ]
 
-function Keyboard({ charToResult }: { charToResult: ReadonlyMap<string, Result> }) {
+function Popup({ message }: { message: string }) {
+    return <div className={styles.popup}>
+        {message}
+    </div>
+}
+
+type KeyboardProps = {
+    charToResult: ReadonlyMap<string, Result>;
+    onKeydown: (key: string) => void;
+}
+
+function Keyboard({ charToResult, onKeydown }: KeyboardProps) {
     return <div className={styles.keyboard}>
         {KEYBOARD_LAYOUT.map((row, i) => (
             <div key={i}>
@@ -32,6 +44,7 @@ function Keyboard({ charToResult }: { charToResult: ReadonlyMap<string, Result> 
                             ${styles[c]}
                             ${styles[charToResult.get(c) ?? Result.UNUSED]}
                         `}
+                        onClick={() => onKeydown(c === "back" ? "backspace" : c)}
                     >{c.toUpperCase()}</button>
                 ))}
             </div>
@@ -39,8 +52,39 @@ function Keyboard({ charToResult }: { charToResult: ReadonlyMap<string, Result> 
     </div>
 }
 
+type ResetPopupProp = {
+    status: GameStatus;
+    reset: () => void;
+    targetWord: string;
+}
+
+function ResetPopup({ status, reset, targetWord }: ResetPopupProp) {
+    useEffect(() => {
+        const handleEnter = (e: KeyboardEvent) => {
+            if (e.key.toLowerCase() !== "enter") return;
+
+            reset();
+        }
+
+        document.addEventListener("keydown", handleEnter);
+        return () => {
+            document.removeEventListener("keydown", handleEnter);
+        }
+    }, []);
+
+    return <div className={styles.resetPopup}>
+        <h2>{status === "WIN" ? "Congratulations!" : ""} The word is {targetWord.toUpperCase()}</h2>
+        <button onClick={reset}>Reset</button>
+    </div>
+}
+
 export default function WordleClient() {
-    const { guessedWordHistory, resultsHistory, charToResult, status, addWord, reset } = useWordle();
+    const { guessedWordHistory, resultsHistory, charToResult, status, addWord, reset, targetWord } = useWordle();
+
+    const [guess, setGuess] = useState<string>("");
+    const [error, setError] = useState<string>("");
+    
+    const [activeWordRow, setActiveWordRow] = useState<number>(0);
 
     const guessedWordHistoryPadded = guessedWordHistory.concat(new Array(6 - guessedWordHistory.length).fill("     "));
     const resultsHistoryPadded = resultsHistory.concat(
@@ -49,25 +93,88 @@ export default function WordleClient() {
         )
     );
 
-    
+    useEffect(() => {
+        reset();
+    }, []);
+
+    function clientReset() {
+        setGuess("");
+        setError("");
+        setActiveWordRow(0);
+    }
+
+    const handleKey = useCallback((key: string): void => {
+        key = key.toLowerCase();
+
+        console.log(guess);
+
+        if (key === "backspace") {
+            setGuess(w => w.substring(0, Math.max(0, w.length - 1)));
+        } else if (key === "enter") {
+            if (!addWord(guess)) {
+                setError("NOT IN WORD LIST");
+                return;
+            };
+
+            setActiveWordRow(r => r + 1);
+            setGuess("");
+        } else if (/^[a-z]$/.test(key)) {
+            setGuess(w => w.length >= 5 ? w : w + key);
+        }
+    }, [guess, addWord]);
+
+    // useEffect(() => {
+    //     console.log(guess);
+    // }, [guess])
+
+    useEffect(() => {
+        const handleKeystroke = (e: KeyboardEvent) => {
+            handleKey(e.key);
+        }
+
+        document.addEventListener("keydown", handleKeystroke);
+
+        return () => {
+            document.removeEventListener("keydown", handleKeystroke);
+        };
+    }, [handleKey]);
+
+    // close popup after some time
+    useEffect(() => {
+        if (error === "") return;
+ 
+        const closeError = setTimeout(() => {
+            setError("");
+        }, 3000);
+ 
+        return () => {
+            clearTimeout(closeError);
+        }
+    }, [error]);
 
     return (
         <div className={styles.page}>
             <h1>Wordle!</h1>
             <ul className={styles.wordRows}>
-                {guessedWordHistoryPadded.map((word, i) => (
-                    <li key={`${word}-${i}`}>
-                        <WordRow word={word} result={resultsHistoryPadded[i]} />
-                    </li>
-                ))}
-                {/* <WordRow word="hello" result={new Array(5).fill(Result.GREEN)} />
-                <WordRow word="hello" result={new Array(5).fill(Result.GREEN)} />
-                <WordRow word="hello" result={new Array(5).fill(Result.GREEN)} />
-                <WordRow word="hello" result={new Array(5).fill(Result.GREEN)} />
-                <WordRow word="hello" result={new Array(5).fill(Result.GREEN)} />
-                <WordRow word="hello" result={new Array(5).fill(Result.GREEN)} /> */}
+                {guessedWordHistoryPadded.map((word, i) => {
+                    const w = i != activeWordRow
+                            ? word
+                            : Array(5 - guess.length).fill(" ").reduce((acc, curr) => acc + curr, guess);
+
+                    return (
+                        <li key={`${word}-${i}`}>
+                            <WordRow word={w} result={resultsHistoryPadded[i]} />
+                        </li>
+                    );
+                })}
             </ul>
-            <Keyboard charToResult={charToResult} />
+            <Keyboard charToResult={charToResult} onKeydown={handleKey} />
+            { error !== "" && <Popup message={error} /> }
+            { status !== "PENDING" && <ResetPopup 
+                status={status} 
+                reset={() => { reset(); clientReset(); }} 
+                targetWord={targetWord} 
+            /> }
         </div>
     )
 }

@@ -2,12 +2,17 @@
 
 import { createContext, ReactNode, useContext, useState, useSyncExternalStore } from "react";
 import { WordleEngine } from "./engine";
-import { GameStatus, Result } from "./types";
 
 const WordleContext = createContext<WordleEngine | null>(null);
 
-export function WordleProvider({ children, words }: { children: ReactNode, words: string[] }) {
-    const [engine] = useState(() => new WordleEngine(words));
+type WordleProviderProps = {
+    children: ReactNode,
+    eligibleWords: string[];
+    allWords: string[];
+}
+
+export function WordleProvider({ children, eligibleWords, allWords }: WordleProviderProps) {
+    const [engine] = useState(() => new WordleEngine(eligibleWords, allWords));
 
     return (
         <WordleContext.Provider value={engine}>

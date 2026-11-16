@@ -5,13 +5,18 @@ import WordleClient from './WordleClient';
 import { WordleProvider } from './WordleContext';
 
 export default function Page() {
-    const words: string[] = readFileSync(
-        path.join(process.cwd(), "/app/arcade/wordle/words.txt"),
+    const eligibleWords: string[] = readFileSync(
+        path.join(process.cwd(), "/app/arcade/wordle/eligible_words.txt"),
+        "utf-8"
+    ).split("\n");
+
+    const allWords: string[] = readFileSync(
+        path.join(process.cwd(), "/app/arcade/wordle/all_words.txt"),
         "utf-8"
     ).split("\n");
 
     return (
-        <WordleProvider words={words}>
+        <WordleProvider eligibleWords={eligibleWords} allWords={allWords}>
             <WordleClient />
         </WordleProvider>
     )

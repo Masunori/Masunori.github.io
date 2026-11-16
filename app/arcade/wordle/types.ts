@@ -8,6 +8,7 @@ export enum Result {
 export type GameStatus = "WIN" | "LOSE" | "PENDING";
 
 export type WordleState = {
+    readonly targetWord: string;
     readonly guessedWordHistory: readonly string[];
     readonly resultsHistory: readonly (readonly Result[])[];
     readonly charToResult: ReadonlyMap<string, Result>;
