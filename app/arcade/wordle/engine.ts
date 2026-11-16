@@ -156,7 +156,7 @@ export class WordleEngine {
 
         const status = greenCount === 5 
             ? "WIN" 
-            : this.snapshot.guessedWordHistory.length >= 6 
+            : this.snapshot.guessedWordHistory.length >= 5
                 ? "LOSE" 
                 : "PENDING";
 
