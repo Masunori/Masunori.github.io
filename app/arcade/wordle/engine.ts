@@ -90,6 +90,25 @@ export class WordleEngine {
         this.notify();
     }
 
+    /**
+     * Decrements the frequency of a character in a frequency map.
+     * 
+     * @param freqMap The frequency map of characters.
+     * @param c The character to decrement the frequency of.
+     * @returns `true` if the character was found and decremented, `false` otherwise.
+     * 
+     * @remarks
+     * If the character's frequency is 1, it will be removed from the map.
+     * If the character is not found in the map, it will return `false`.
+     * 
+     * @example
+     * ```ts
+     * const freqMap = new Map([['a', 2], ['b', 1]]);
+     * console.log(tryDecrement(freqMap, 'a')); // true, freqMap is now Map { 'a' => 1, 'b' => 1 }
+     * console.log(tryDecrement(freqMap, 'b')); // true, freqMap is now Map { 'a' => 1 }
+     * console.log(tryDecrement(freqMap, 'c')); // false, freqMap remains unchanged
+     * ```
+     */
     private tryDecrement = (freqMap: Map<string, number>, c: string): boolean => {
         const f = freqMap.get(c);
 
@@ -106,6 +125,12 @@ export class WordleEngine {
         return true;
     }
 
+    /**
+     * Adds a word to the game.
+     * 
+     * @param guessWord The guessed word to add. It must be a 5-letter alphabetical string.
+     * @returns `true` if the word was successfully added, `false` otherwise.
+     */
     public addWord = (guessWord: string): boolean => {
         guessWord = guessWord.toLowerCase();
 
@@ -149,7 +174,7 @@ export class WordleEngine {
                 if (newCharToResult.get(guessChar) !== Result.GREEN) {
                     newCharToResult.set(guessChar, Result.YELLOW);
                 }
-            } else if (newCharToResult.get(guessChar) !== Result.GREEN) {
+            } else if (![Result.GREEN, Result.YELLOW].includes(newCharToResult.get(guessChar) as Result)) {
                 newCharToResult.set(guessChar, Result.GREY);
             }
         }

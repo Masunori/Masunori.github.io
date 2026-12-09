@@ -82,7 +82,7 @@ export default function WordleClient() {
     const { guessedWordHistory, resultsHistory, charToResult, status, addWord, reset, targetWord } = useWordle();
 
     const [guess, setGuess] = useState<string>("");
-    const [error, setError] = useState<string>("");
+    const [message, setMessage] = useState<string>("");
     
     const [activeWordRow, setActiveWordRow] = useState<number>(0);
 
@@ -93,26 +93,66 @@ export default function WordleClient() {
         )
     );
 
+    const [delayedStatus, setDelayedStatus] = useState<GameStatus>(status);
+
+    useEffect(() => {
+        if (status === "PENDING") return;
+
+        const delayStatus = setTimeout(() => {
+            setDelayedStatus(status);
+        }, 2000);
+
+        if (status === "LOSE") {
+            setMessage(targetWord.toUpperCase());
+        }
+
+        if (status === "WIN") {
+            switch (activeWordRow) {
+                case 1:
+                    setMessage("Genius");
+                    break;
+                case 2:
+                    setMessage("Magnificent");
+                    break;
+                case 3:
+                    setMessage("Impressive");
+                    break;
+                case 4:
+                    setMessage("Splendid");
+                    break;
+                case 5:
+                    setMessage("Great");
+                    break;
+                case 6:
+                    setMessage("Phew");
+                    break;
+            }
+        }
+
+        return () => {
+            clearTimeout(delayStatus);
+        }
+    }, [status]);
+
     useEffect(() => {
         reset();
     }, []);
 
     function clientReset() {
         setGuess("");
-        setError("");
+        setMessage("");
         setActiveWordRow(0);
+        setDelayedStatus("PENDING");
     }
 
     const handleKey = useCallback((key: string): void => {
         key = key.toLowerCase();
 
-        console.log(guess);
-
         if (key === "backspace") {
             setGuess(w => w.substring(0, Math.max(0, w.length - 1)));
         } else if (key === "enter") {
             if (!addWord(guess)) {
-                setError("NOT IN WORD LIST");
+                setMessage("NOT IN WORD LIST");
                 return;
             };
 
@@ -122,10 +162,6 @@ export default function WordleClient() {
             setGuess(w => w.length >= 5 ? w : w + key);
         }
     }, [guess, addWord]);
-
-    // useEffect(() => {
-    //     console.log(guess);
-    // }, [guess])
 
     useEffect(() => {
         const handleKeystroke = (e: KeyboardEvent) => {
@@ -141,16 +177,16 @@ export default function WordleClient() {
 
     // close popup after some time
     useEffect(() => {
-        if (error === "") return;
+        if (message === "") return;
  
         const closeError = setTimeout(() => {
-            setError("");
+            setMessage("");
         }, 3000);
  
         return () => {
             clearTimeout(closeError);
         }
-    }, [error]);
+    }, [message]);
 
     return (
         <div className={styles.page}>
@@ -169,9 +205,9 @@ export default function WordleClient() {
                 })}
             </ul>
             <Keyboard charToResult={charToResult} onKeydown={handleKey} />
-            { error !== "" && <Popup message={error} /> }
-            { status !== "PENDING" && <ResetPopup 
-                status={status} 
+            { message !== "" && <Popup message={message} /> }
+            { delayedStatus !== "PENDING" && <ResetPopup 
+                status={delayedStatus} 
                 reset={() => { reset(); clientReset(); }} 
                 targetWord={targetWord} 
             /> }
