@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
 import { Chart } from "./types";
-import { readFileSync } from "fs";
 import parseChart from "./parser";
 
 const chartText1 = `

@@ -6,8 +6,6 @@ import styles from './page.module.css';
 import { Note } from './utils/types';
 import useTaiko, { VisibleEntity } from './hooks/useTaiko';
 import parseChart from './utils/parser';
-import { readFile } from 'fs';
-import { parse } from 'path';
 
 // -0.4348
 
