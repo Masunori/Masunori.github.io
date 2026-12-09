@@ -71,6 +71,7 @@
     justify-content: center;
 
     gap: 1rem;
+    z-index: 2;
 }
 
 .mininavbar button {
@@ -302,7 +303,6 @@
 
         position: sticky;
         top: 0;
-        z-index: 1000;
     }
 
     .project .images {

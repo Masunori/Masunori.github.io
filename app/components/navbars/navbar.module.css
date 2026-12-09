@@ -8,6 +8,8 @@
 	position: relative;
 
 	background: linear-gradient(to bottom, #363636AA, #36363600);
+
+	z-index: 4;
 }
 
 .navbar.pink {
