@@ -36,7 +36,7 @@
 }
 
 .page li {
-    margin: auto;
+    margin: 0.5rem auto;
     width: min(90%, 50rem);
     height: fit-content;
     padding: 1rem;
@@ -64,7 +64,6 @@
     }
 
     .page li {
-        margin: 0;
         width: 100%;
     }
 }

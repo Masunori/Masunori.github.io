@@ -7,6 +7,9 @@ export default function Page() {
             <li>
                 <a href='/arcade/wordle'>Wordle</a>
             </li>
+            <li>
+                <a href='/arcade/taiko'>Taiko</a>
+            </li>
         </ul>
     </div>
 }

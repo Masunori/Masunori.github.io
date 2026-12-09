@@ -79,20 +79,6 @@ export default function Page() {
                         image="/arxiv.svg"
                     />
                 </li>
-                <li>
-                    <Project
-                        name="Taiko no Tatsujin"
-                        descriptions={[
-                            "A rhythm game where you hit notes in time with the music.",
-                            "This implementation includes:",
-                            "- A custom .tja file parser into a chart",
-                            "- A note scheduler (game engine) that spawns and judges notes",
-                            "- A simple UI to display the game state"
-                        ]}
-                        link="/taiko"
-                        image="/taiko/assets/don-icon.webp"
-                    />
-                </li>
             </ul>
         </div>
     )

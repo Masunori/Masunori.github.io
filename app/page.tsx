@@ -20,7 +20,9 @@ export default function Home() {
 			<div className={styles.page}>
 				<Navbar activeOption="home" />
 				<main>
-					<h1>Welcome to Nori's blog!</h1>
+					<section className={styles.welcome}>
+						<h1>WELCOME TO MY BLOG!</h1>
+					</section>
 					<section className={styles.bio}>
 						<h2>About Me</h2>
 						<ul>

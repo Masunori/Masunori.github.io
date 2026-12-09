@@ -72,6 +72,10 @@
 
 
 
+.dropdownButton {
+	display: none;
+}
+
 @media (max-width: 767px) {
 	.navbar {
 		height: 5rem;
@@ -87,6 +91,7 @@
 	}
 
 	.dropdownButton {
+		display: block;
 		width: fit-content;
 		height: 100%;
 		position: absolute;
@@ -98,13 +103,14 @@
 		font-size: 1.2rem;
 	}
 
-	.dropdownMenu {
+	.navbar .dropdownMenu {
 		position: absolute;
 		list-style-type: none;
+		height: auto;
 		top: 5rem;
 		right: 0;
 		background: linear-gradient(to left, #363636, #181818);
-		display: flex;
+		display: none;
 		flex-direction: column;
 		align-items: center;
 		transition-duration: var(--default-transition-duration);
@@ -115,14 +121,15 @@
 		z-index: 1000;
 	}
 
-	.dropdownMenu li {
+	.navbar .dropdownMenu li {
 		width: 100%;
 		padding: 1rem;
 		text-align: center;
 		border-bottom: 0.1rem solid #444;
 	}
 
-	.dropdownMenu.show {
+	.navbar .dropdownMenu.show {
+		display: flex;
 		width: max(50vw, 10rem);
 		opacity: 1;
 
