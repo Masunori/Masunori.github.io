@@ -34,6 +34,16 @@ export default function Page() {
             <ul>
                 <li>
                     <Project
+                        name="AEGIS"
+                        descriptions={[
+                            "A simulator-agnostic evidence and scenario-planning platform for organisations to simulate their operations.",
+                            "Won the first round of PSA Codesprint 2.0 hackathon to proceed to Finals."
+                        ]}
+                        link="https://github.com/Masunori/AEGIS/"
+                    />
+                </li>
+                <li>
+                    <Project
                         name="DuckCode"
                         descriptions={[
                             "A multiplayer competitive programming game where you compete against other players to solve coding challenges.",
