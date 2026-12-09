@@ -5,6 +5,7 @@ import styles from './page.module.css'
 import { useState } from 'react';
 import { Photos } from './Photos';
 import { LegitimacyCheck } from './LegitimacyCheck';
+import { IMAGE_DATA } from './image_data';
 
 type NavbarOption = "photos" | "legit";
 
@@ -20,7 +21,7 @@ export default function Page() {
                 <section className={styles.sidebar}>
                     <div className={styles.profileImage}>
                         <Image 
-                            src="/cosplay/photos/waguri/waguri.jpg" 
+                            src={IMAGE_DATA.waguri[0]}
                             alt="Profile Image" 
                             fill 
                             style={{ objectFit: "cover", objectPosition: "center" }}

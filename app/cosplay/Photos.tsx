@@ -18,13 +18,14 @@ function ProjectComponent({ project }: { project: ProjectData }) {
             {project.description && <p>{project.description}</p>}
             <div className={`${styles.images} ${showPhotos ? styles.show : styles.hide}`}>
                 {project.images.map((image, index) => (
-                    <div key={index} className={styles.imageWrapper}>
+                    <div 
+                        key={index} 
+                        className={styles.imageWrapper}
+                    >
                         <Image 
                             src={image}
                             alt={`${project.character} - ${index + 1}`}
-                            fill
-                            style={{ objectFit: "cover", objectPosition: "center" }}
-                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                            sizes="(max-width: 767px) 90vw, 50rem"
                         />
                     </div>
                 ))}

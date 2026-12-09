@@ -139,7 +139,7 @@
 
 .project .images {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
 
     transition: 
@@ -161,16 +161,19 @@
 .project .imageWrapper {
     position: relative;
     width: 100%;
+    height: auto;
     box-sizing: border-box;
-    aspect-ratio: 9 / 16;
     border-radius: 1rem;
     border: 0.1rem solid #888;
     box-shadow: 0 0 1rem 0.5rem #3b0f1988;
 }
 
 .project .imageWrapper img {
+    display: block;
     border-radius: 1rem;
     width: 100%;
+    max-width: 100%;
+    height: auto;
 }
 
 /* Legitimacy Check */

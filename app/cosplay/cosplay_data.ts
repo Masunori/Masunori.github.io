@@ -1,8 +1,11 @@
+import type { StaticImageData } from "next/image";
+import { IMAGE_DATA } from "./image_data";
+
 export type ProjectData = {
     character: string;
     series: string;
     description?: string;
-    images: string[];
+    images: StaticImageData[];
     colorScheme?: {
         borderColor?: string;
         backgroundColor?: string;
@@ -17,17 +20,14 @@ export type LegitimacyCheckData = {
     transaction_amount: number;
     transaction_currency: string;
     second_party_names: { name: string; role: string, url?: string; }[];
-    proof_images: { link: string; description?: string; }[];
+    proof_images: { link: StaticImageData; description?: string; }[];
 }
 
 export const PROJECTS: ProjectData[] = [
     {
         character: "Seele (Stygian Nymph)",
         series: "Honkai Impact 3rd",
-        images: [
-            "/cosplay/photos/seele_stygian_nymph/seele_1.jpg",
-            "/cosplay/photos/seele_stygian_nymph/seele_2.jpeg",
-        ],
+        images: IMAGE_DATA.seele_stygian_nymph,
         colorScheme: {
             borderColor: "#242424",
             backgroundColor: "#0b0b76",
@@ -37,10 +37,7 @@ export const PROJECTS: ProjectData[] = [
     {
         character: "Dreamseeker",
         series: "Honkai Impact 3rd",
-        images: [
-            "/cosplay/photos/dreamseeker/ds1.jpeg",
-            "/cosplay/photos/dreamseeker/ds2.jpeg",
-        ],
+        images: IMAGE_DATA.dreamseeker,
         colorScheme: {
             borderColor: "#8d394d",
             backgroundColor: "#892c42",
@@ -50,9 +47,7 @@ export const PROJECTS: ProjectData[] = [
     {
         character: "Thelema",
         series: "Honkai Impact 3rd",
-        images: [
-            "/cosplay/photos/thelema/thelema.jpg",
-        ],
+        images: IMAGE_DATA.thelema,
         colorScheme: {
             borderColor: "#8d394d",
             backgroundColor: "#892c42",
@@ -62,19 +57,102 @@ export const PROJECTS: ProjectData[] = [
     {
         character: "Kaoruko Waguri",
         series: "The Fragrant Flower Blooms with Dignity",
-        images: [
-            "/cosplay/photos/waguri/waguri.jpg",
-            "/cosplay/photos/waguri/waguri_2.jpg",
-        ],
+        images: IMAGE_DATA.waguri,
         colorScheme: {
             borderColor: "#8d394d",
             backgroundColor: "#892c42",
             glowColor: "#ffa1b7"
         }
+    },
+    {
+        character: "Songque",
+        series: "Honkai Impact 3rd",
+        images: IMAGE_DATA.songque,
+        colorScheme: {
+            borderColor: "#9eb70f",
+            backgroundColor: "#892c42",
+            glowColor: "#f5ff6a"
+        }
     }
 ];
 
 export const LEGITIMACY_CHECKS: LegitimacyCheckData[] = [
+    {
+        transaction_content: "Songque's wig and styling",
+        transaction_format: "purchase",
+        transaction_date: "2026-11-06",
+        transaction_amount: 98,
+        transaction_currency: "SGD",
+        second_party_names: [
+            {
+                name: "cronchywigs",
+                role: "wig stylist",
+                url: "https://www.instagram.com/cronchywigs/",
+            }
+        ],
+        proof_images: [
+            {
+                link: IMAGE_DATA.check_legit.cronchywigs[0],
+                description: "Base wig price confirmation",
+            },
+            {
+                link: IMAGE_DATA.check_legit.cronchywigs[1],
+                description: "Base wig payment confirmation (SGD 18, 19 November 2026)",
+            },
+            {
+                link: IMAGE_DATA.check_legit.cronchywigs[2],
+                description: "Styling receipt and payment (SGD 80, 6 November 2026)",
+            },
+            {
+                link: IMAGE_DATA.check_legit.cronchywigs[3],
+                description: "Styling payment confirmation and progress update",
+            },
+        ]
+    },
+    {
+        transaction_content: "Kaoruko Waguri's wig styling",
+        transaction_format: "purchase",
+        transaction_date: "2026-08-20",
+        transaction_amount: 95,
+        transaction_currency: "SGD",
+        second_party_names: [
+            {
+                name: "cronchywigs",
+                role: "wig stylist",
+                url: "https://www.instagram.com/cronchywigs/",
+            }
+        ],
+        proof_images: [
+            {
+                link: IMAGE_DATA.check_legit.cronchywigs[4],
+                description: "Styling receipt (SGD 95) and deposit payment (SGD 57)",
+            },
+        ]
+    },
+    {
+        transaction_content: "Thelema's wig styling",
+        transaction_format: "purchase",
+        transaction_date: "2025-10-18",
+        transaction_amount: 114,
+        transaction_currency: "SGD",
+        second_party_names: [
+            {
+                name: "cronchywigs",
+                role: "wig stylist",
+                url: "https://www.instagram.com/cronchywigs/",
+            }
+        ],
+        proof_images: [
+            {
+                link: IMAGE_DATA.check_legit.cronchywigs[5],
+                description: "Styling receipt and downpayment request",
+            },
+            {
+                link: IMAGE_DATA.check_legit.cronchywigs[6],
+                description: "Payment acknowledgement and collection arrangements",
+            },
+        ]
+    },
     {
         transaction_content: "Rintaro Tsumugi's costume (Hobby Horizon Beyond 2026)",
         transaction_format: "rent",
@@ -94,107 +172,107 @@ export const LEGITIMACY_CHECKS: LegitimacyCheckData[] = [
         ],
         proof_images: [
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/VQ_1.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][20],
                 description: "Conversation with collaborator on Messenger (1)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/VQ_2.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][21],
                 description: "Conversation with collaborator on Messenger (2)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/VQ_3.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][22],
                 description: "Conversation with collaborator on Messenger (3)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/VQ_4.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][23],
                 description: "Conversation with collaborator on Messenger (4)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/VQ_5.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][24],
                 description: "Conversation with collaborator on Messenger (5)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/VQ_6.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][25],
                 description: "Conversation with collaborator on Messenger (6)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/VQ_7.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][26],
                 description: "Conversation with collaborator on Messenger (7)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_1.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][1],
                 description: "Conversation with costume owner on Zalo (1)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_2.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][2],
                 description: "Conversation with costume owner on Zalo (2)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_3.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][3],
                 description: "Conversation with costume owner on Zalo (3)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_4.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][4],
                 description: "Conversation with costume owner on Zalo (4)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_5.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][5],
                 description: "Conversation with costume owner on Zalo (5)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_6.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][6],
                 description: "Conversation with costume owner on Zalo (6)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_7.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][7],
                 description: "Conversation with costume owner on Zalo (7)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_8.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][8],
                 description: "Conversation with costume owner on Zalo (8)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_9.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][9],
                 description: "Conversation with costume owner on Zalo (9)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_10.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][10],
                 description: "Conversation with costume owner on Zalo (10)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_11.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][11],
                 description: "Conversation with costume owner on Zalo (11)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_12.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][12],
                 description: "Conversation with costume owner on Zalo (12)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_13.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][13],
                 description: "Conversation with costume owner on Zalo (13)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_14.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][14],
                 description: "Conversation with costume owner on Zalo (14)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_15.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][15],
                 description: "Conversation with costume owner on Zalo (15)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_16.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][16],
                 description: "Conversation with costume owner on Zalo (16)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_17.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][17],
                 description: "Conversation with costume owner on Zalo (17)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_18.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][18],
                 description: "Conversation with costume owner on Zalo (18)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/TT_19.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][19],
                 description: "Conversation with costume owner on Zalo (19)"
             },
         ]
@@ -214,7 +292,7 @@ export const LEGITIMACY_CHECKS: LegitimacyCheckData[] = [
         ],
         proof_images: [
             {
-                link: "/cosplay/photos/check_legit/20260717-hhb26/DD_Wig_Waguri.jpg",
+                link: IMAGE_DATA.check_legit["20260717-hhb26"][0],
                 description: "Transaction with costume owner on Messenger"
             }
         ]
@@ -234,11 +312,11 @@ export const LEGITIMACY_CHECKS: LegitimacyCheckData[] = [
         ],
         proof_images: [
             {
-                link: "/cosplay/photos/check_legit/20260708-lens/1.jpg",
+                link: IMAGE_DATA.check_legit["20260708-lens"][0],
                 description: "Transaction with lens seller on Messenger (1)"
             },
             {
-                link: "/cosplay/photos/check_legit/20260708-lens/2.jpg",
+                link: IMAGE_DATA.check_legit["20260708-lens"][1],
                 description: "Transaction with lens seller on Messenger (2)"
             }
         ]
@@ -258,15 +336,15 @@ export const LEGITIMACY_CHECKS: LegitimacyCheckData[] = [
         ],
         proof_images: [
             {
-                link: "/cosplay/photos/check_legit/20260628-aki/1.jpg",
+                link: IMAGE_DATA.check_legit["20260628-aki"][0],
                 description: "Conversation with costume owner on Messenger"
             },
             {
-                link: "/cosplay/photos/check_legit/20260628-aki/2.jpg",
+                link: IMAGE_DATA.check_legit["20260628-aki"][1],
                 description: "Transaction with costume owner on Messenger"
             },
             {
-                link: "/cosplay/photos/check_legit/20260628-aki/3.jpg",
+                link: IMAGE_DATA.check_legit["20260628-aki"][2],
                 description: "Deposit refund by costume owner on Messenger"
             },
 
