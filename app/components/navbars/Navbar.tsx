@@ -10,7 +10,7 @@ const links = [
     { option: "arcade", href: "/arcade", label: "Arcade" },
     { option: "blog", href: "/blog", label: "Blog" },
     { option: "cosplay", href: "/cosplay", label: "Cosplay" },
-    { option: "projects", href: "/projects", label: "Projects & Random Stuff" },
+    { option: "projects", href: "/projects", label: "Projects" },
 ] as const;
 
 export default function Navbar({ activeOption }: { activeOption: NavbarOption }) {

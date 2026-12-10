@@ -276,13 +276,42 @@
 }
 
 @media (max-width: 767px) {
+    .page header {
+        margin: 3rem auto 1.5rem;
+    }
+
+    .profileImage {
+        animation: glow 4s infinite;
+    }
+
     .page main {
+        --edge-fade: 2.5rem;
         height: auto;
         display: flex;
         flex-direction: column;
         overflow: auto;
+        animation: none;
+
+        width: 100%;
+        border-radius: 0;
+        background-color: transparent;
 
         position: relative;
+        padding-block: calc(var(--edge-fade) + 1rem);
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            transparent,
+            #000 var(--edge-fade),
+            #000 calc(100% - var(--edge-fade)),
+            transparent
+        );
+        mask-image: linear-gradient(
+            to bottom,
+            transparent,
+            #000 var(--edge-fade),
+            #000 calc(100% - var(--edge-fade)),
+            transparent
+        );
     }
 
     .mininavbar button {
@@ -301,11 +330,10 @@
         padding: 0.5rem 0;
         border-top: 0.1rem solid #7028397f;
         border-bottom: 0.1rem solid #7028397f;
-        /* border-radius: 0; */
         background-color: #8d394dac;
 
         position: sticky;
-        top: 0;
+        top: var(--edge-fade);
     }
 
     .project .images {

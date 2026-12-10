@@ -53,6 +53,25 @@
 }
 
 @media (max-width: 767px) {
+    .page ul {
+        --edge-fade: 2.5rem;
+        padding-block: calc(var(--edge-fade) + 1rem);
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            transparent,
+            #000 var(--edge-fade),
+            #000 calc(100% - var(--edge-fade)),
+            transparent
+        );
+        mask-image: linear-gradient(
+            to bottom,
+            transparent,
+            #000 var(--edge-fade),
+            #000 calc(100% - var(--edge-fade)),
+            transparent
+        );
+    }
+
     .page ul::-webkit-scrollbar {
         width: 0;
     }

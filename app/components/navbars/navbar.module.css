@@ -144,8 +144,8 @@
         box-shadow: 0 0.5rem 1.25rem #f282becc;
     }
 
-	.dropdownMenu li.active {
-		background-color: #007fff;
+	.navbar .dropdownMenu li.active {
+		background-color: #25629f;
 	}
 
     .navbar.pink .dropdownMenu li.active {
